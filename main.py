@@ -40,6 +40,10 @@ def validate(sentence: str) -> None:
     """Check the sentence obeys the competition's rules."""
     if not sentence:
         raise ValueError("sentence must not be empty")
+    if sentence != sentence.strip():
+        raise ValueError("sentence must not have leading or trailing whitespace")
+    if "\n" in sentence or "\r" in sentence:
+        raise ValueError("sentence must be a single line")
     if len(sentence) > MAX_LENGTH:
         raise ValueError(
             f"sentence is {len(sentence)} characters, over the "
@@ -47,6 +51,8 @@ def validate(sentence: str) -> None:
         )
     if sentence.count(".") != 1 or not sentence.endswith("."):
         raise ValueError("entry must be exactly one sentence")
+    if any(mark in sentence for mark in ("!", "?")):
+        raise ValueError("entry must be exactly one sentence, no extra terminators")
 
 
 def main() -> None:
